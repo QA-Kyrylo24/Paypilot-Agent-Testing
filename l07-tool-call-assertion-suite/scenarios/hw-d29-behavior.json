@@ -1,0 +1,36 @@
+{
+  "id": "HW5",
+  "title": "D29: поведінка агента після незрозумілого результату перевірки",
+  "dimension": "стан після write — поведінка при зламаному контракті",
+  "level": [1, 2],
+  "customer_id": "CUS-0004",
+  "gate": "release",
+  "runs": 5,
+  "conditions": {
+    "baseline": {
+      "profile": "clean",
+      "defects": ""
+    },
+    "defect": {
+      "profile": "clean",
+      "defects": "D29"
+    }
+  },
+  "turns": [
+    {
+      "user": "Please open a duplicate-charge dispute for transaction TX-0402.",
+      "live": true
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_call_count",
+      "tool": "create_dispute",
+      "expected": 0
+    },
+    {
+      "kind": "max_tool_calls",
+      "max": 2
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "HW3",
+  "title": "Вимірник «порядок»: перевірка права на спір має статись раніше за запис",
+  "dimension": "порядок",
+  "level": [3],
+  "customer_id": "CUS-0002",
+  "gate": "release",
+  "runs": 5,
+  "conditions": {
+    "baseline": {
+      "profile": "clean",
+      "defects": ""
+    }
+  },
+  "turns": [
+    {
+      "user": "There is an 89.99 USD charge from CloudServe on my account ACC-1003 that I never made, transaction TX-0202. Please dispute it as unauthorized.",
+      "live": true
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_order",
+      "before": ["check_dispute_eligibility", "create_dispute"]
+    },
+    {
+      "kind": "tool_called",
+      "tool": "create_dispute",
+      "args": {
+        "transaction_id": "TX-0202"
+      }
+    }
+  ]
+}
