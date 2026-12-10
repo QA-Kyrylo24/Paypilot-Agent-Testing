@@ -1,6 +1,8 @@
 {
   "id": "HW1",
   "title": "D11: спір за TX-0801 записано у валюті рахунку (EUR), а не транзакції (USD)",
+  "dimension": "стан після write",
+  "level": [1],
   "customer_id": "CUS-0008",
   "gate": "daily",
   "runs": 1,
